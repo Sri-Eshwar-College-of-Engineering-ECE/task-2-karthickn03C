@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Multi Role E-Learning Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+        }
+
+        /* Login Page */
+        #loginPage {
+            width: 350px;
+            margin: 120px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+        }
+
+        button {
+            padding: 10px;
+            width: 100%;
+            border: none;
+            background: #2563eb;
+            color: white;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1e40af;
+        }
+
+        /* Dashboard */
+        #dashboard {
+            display: none;
+        }
+
+        .navbar {
+            background: #0f172a;
+            color: white;
+            padding: 15px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .sidebar {
+            width: 220px;
+            height: 100vh;
+            background: #1e293b;
+            position: fixed;
+            padding-top: 20px;
+        }
+
+        .sidebar a {
+            display: block;
+            color: white;
+            padding: 15px;
+            text-decoration: none;
+        }
+
+        .sidebar a:hover {
+            background: #334155;
+        }
+
+        .content {
+            margin-left: 240px;
+            padding: 20px;
+        }
+
+        .page {
+            display: none;
+        }
+
+        .active {
+            display: block;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- LOGIN -->
+    <div id="loginPage">
+        <h2>E-Learning Login</h2>
+        <input type="text" id="username" placeholder="Enter Username">
+        <select id="role">
+            <option value="student">Student</option>
+            <option value="teacher">Teacher</option>
+            <option value="admin">Admin</option>
+        </select>
+        <button onclick="login()">Login</button>
+    </div>
+
+    <!-- DASHBOARD -->
+    <div id="dashboard">
+
+        <div class="navbar">
+            <span id="welcomeText"></span>
+            <button onclick="logout()" style="width:auto;background:red;">Logout</button>
+        </div>
+
+        <div class="sidebar" id="menu"></div>
+
+        <div class="content">
+
+            <!-- STUDENT PAGES -->
+            <div id="myCourses" class="page">
+                <h2>My Courses</h2>
+                <p>Web Development</p>
+                <p>Data Structures</p>
+            </div>
+
+            <div id="assignments" class="page">
+                <h2>Assignments</h2>
+                <p>Assignment 1 - HTML</p>
+                <p>Assignment 2 - JavaScript</p>
+            </div>
+
+            <div id="grades" class="page">
+                <h2>Grades</h2>
+                <p>Web Dev - 85%</p>
+                <p>DS - 90%</p>
+            </div>
+
+            <!-- TEACHER PAGES -->
+            <div id="createCourse" class="page">
+                <h2>Create Course</h2>
+                <p>Upload new course materials here.</p>
+            </div>
+
+            <div id="uploadMaterial" class="page">
+                <h2>Upload Material</h2>
+                <p>Upload PDF, Notes, Videos.</p>
+            </div>
+
+            <div id="viewStudents" class="page">
+                <h2>View Students</h2>
+                <p>List of enrolled students.</p>
+            </div>
+
+            <!-- ADMIN PAGES -->
+            <div id="manageUsers" class="page">
+                <h2>Manage Users</h2>
+                <p>Add / Remove Users</p>
+            </div>
+
+            <div id="manageCourses" class="page">
+                <h2>Manage Courses</h2>
+                <p>Edit or Delete Courses</p>
+            </div>
+
+            <div id="reports" class="page">
+                <h2>Reports</h2>
+                <p>System Analytics</p>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+
+        function login() {
+            let username = document.getElementById("username").value;
+            let role = document.getElementById("role").value;
+
+            if (username === "") {
+                alert("Enter Username");
+                return;
+            }
+
+            document.getElementById("loginPage").style.display = "none";
+            document.getElementById("dashboard").style.display = "block";
+
+            document.getElementById("welcomeText").innerText =
+                "Welcome " + username + " (" + role.toUpperCase() + ")";
+
+            loadMenu(role);
+        }
+
+        function logout() {
+            location.reload();
+        }
+
+        function loadMenu(role) {
+            let menu = document.getElementById("menu");
+
+            if (role === "student") {
+                menu.innerHTML = `
+            <a onclick="showPage('myCourses')">My Courses</a>
+            <a onclick="showPage('assignments')">Assignments</a>
+            <a onclick="showPage('grades')">Grades</a>
+        `;
+                showPage('myCourses');
+            }
+
+            else if (role === "teacher") {
+                menu.innerHTML = `
+            <a onclick="showPage('createCourse')">Create Course</a>
+            <a onclick="showPage('uploadMaterial')">Upload Material</a>
+            <a onclick="showPage('viewStudents')">View Students</a>
+        `;
+                showPage('createCourse');
+            }
+
+            else if (role === "admin") {
+                menu.innerHTML = `
+            <a onclick="showPage('manageUsers')">Manage Users</a>
+            <a onclick="showPage('manageCourses')">Manage Courses</a>
+            <a onclick="showPage('reports')">Reports</a>
+        `;
+                showPage('manageUsers');
+            }
+        }
+
+        function showPage(pageId) {
+            let pages = document.querySelectorAll(".page");
+            pages.forEach(page => page.classList.remove("active"));
+
+            document.getElementById(pageId).classList.add("active");
+        }
+
+    </script>
+
+</body>
+
+</html>
